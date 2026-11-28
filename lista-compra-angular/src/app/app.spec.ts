@@ -14,10 +14,11 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  // La prueba comprueba el título real del armazón, no el de ejemplo.
+  it('should render the app title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, lista-compra-angular');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Mi lista de la compra');
   });
 });

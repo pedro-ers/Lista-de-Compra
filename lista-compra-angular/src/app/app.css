@@ -1,0 +1,62 @@
+/* =====================================
+   ARMAZÓN DE LA APLICACIÓN
+   Encabezado, contenedor principal y pie.
+   Angular encapsula estos estilos en el componente App.
+===================================== */
+
+/* app-root es un elemento personalizado y por defecto es inline.
+   Lo hacemos bloque para que header, main y footer se apilen correctamente. */
+:host {
+    display: block;
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    padding: 25px 40px;
+    background-color: #fffdf7;
+    border-bottom: 1px solid #e5e9df;
+}
+
+.imagen-frutas {
+    width: 300px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.titulo-encabezado h1 {
+    margin: 0 0 10px;
+    color: #246344;
+    font-size: 36px;
+}
+
+.titulo-encabezado p {
+    margin: 0;
+    color: #718078;
+    font-size: 17px;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #e6ebe5;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(35, 75, 50, 0.07);
+}
+
+.pie-pagina {
+    padding: 20px;
+    color: #548266;
+    text-align: center;
+    font-weight: bold;
+}
+
+.pie-pagina p {
+    margin: 0;
+}

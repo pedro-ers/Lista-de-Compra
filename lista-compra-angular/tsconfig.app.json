@@ -4,6 +4,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
+    /* TypeScript 6 exige rootDir explícito cuando hay outDir:
+       sin esto, el editor marca error aunque el build funcione. */
+    "rootDir": "./src",
     "types": []
   },
   "include": [

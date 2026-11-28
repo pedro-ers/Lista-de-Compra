@@ -4,6 +4,8 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
+    /* Misma razón que en tsconfig.app.json: TS 6 pide rootDir explícito. */
+    "rootDir": "./src",
     "types": [
       "vitest/globals"
     ]

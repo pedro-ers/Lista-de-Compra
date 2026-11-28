@@ -1,11 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
+// Componente raíz: de momento solo pinta el armazón de la página.
+// El formulario y la lista serán componentes hijos en etapas posteriores.
 @Component({
   selector: 'app-root',
-  imports: [],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('lista-compra-angular');
-}
+export class App {}
