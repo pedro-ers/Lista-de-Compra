@@ -109,6 +109,15 @@
     transform: translateY(-2px);
 }
 
+#btn-ordenar {
+    background-color: #e9f1eb;
+    color: #326447;
+}
+
+#btn-ordenar:hover {
+    background-color: #d9e8dc;
+}
+
 
 /* =====================================
    SECCIÓN DE PRODUCTOS
@@ -131,6 +140,23 @@
     margin: 0;
     color: #344d3c;
     font-size: 22px;
+}
+
+/* Contador de estado: visible para todos y anunciado por lectores de pantalla. */
+.estado-lista {
+    margin: 10px 0 0;
+    color: #405548;
+    font-size: 14px;
+}
+
+/* Mensaje que se muestra cuando la lista está vacía. */
+#mensaje-vacio {
+    padding: 30px 15px;
+    color: #89958d;
+    text-align: center;
+    background-color: #f8faf7;
+    border: 1px dashed #d5dfd6;
+    border-radius: 10px;
 }
 
 /* El estilo de cada fila vive en producto-item.css, no aquí. */

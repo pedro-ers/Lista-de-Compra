@@ -1,6 +1,7 @@
 import {
   afterNextRender,
   Component,
+  computed,
   ElementRef,
   inject,
   Injector,
@@ -31,6 +32,15 @@ export class App {
   // El componente la lee; solo el servicio puede modificarla.
   readonly productos = this.productosService.productos;
 
+  // Cantidad de productos pendientes (los que no están completados).
+  readonly pendientes = this.productosService.pendientes;
+
+  // Texto del contador con singular y plural correctos.
+  readonly textoPendientes = computed(() => {
+    const cantidad = this.pendientes();
+    return cantidad === 1 ? '1 pendiente' : cantidad + ' pendientes';
+  });
+
   // Referencias a los componentes hijos de la lista.
   // Permiten enfocar una fila concreta después de eliminar otra.
   private readonly items = viewChildren(ProductoItem);
@@ -50,6 +60,9 @@ export class App {
 
   // Mensaje de error visible y anunciado por el lector de pantalla.
   readonly mensajeError = signal('');
+
+  // Dirección del próximo orden: true = A-Z, false = Z-A.
+  readonly ordenAscendente = signal(true);
 
   // Valida y agrega el producto. Se ejecuta con el botón y con Enter,
   // porque ambos disparan el evento submit del formulario.
@@ -80,6 +93,13 @@ export class App {
     if (this.mensajeError() && this.formulario.controls.nombre.value.trim() !== '') {
       this.mensajeError.set('');
     }
+  }
+
+  // Ordena la lista y alterna la dirección para el próximo clic.
+  // El texto del botón muestra la acción que se hará al pulsarlo.
+  ordenar(): void {
+    this.productosService.ordenar(this.ordenAscendente());
+    this.ordenAscendente.update((ascendente) => !ascendente);
   }
 
   // Marca o desmarca un producto. Lo pide ProductoItem con un output.

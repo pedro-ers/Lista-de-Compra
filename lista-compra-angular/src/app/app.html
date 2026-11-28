@@ -45,8 +45,30 @@
     <section class="seccion-lista">
         <div class="barra-lista">
             <h2>Mi lista</h2>
-            <!-- El botón de ordenar llegará en la etapa 5. -->
+
+            <!-- El texto muestra la acción del próximo clic. -->
+            <button id="btn-ordenar" type="button" (click)="ordenar()">
+                {{ ordenAscendente() ? 'Ordenar A-Z' : 'Ordenar Z-A' }}
+            </button>
         </div>
+
+        <!-- Contador visible y región viva: anuncia los cambios de la lista. -->
+        <p
+            id="estado-lista"
+            class="estado-lista"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            {{ textoPendientes() }}
+        </p>
+
+        <!-- Mensaje que solo existe cuando no hay productos. -->
+        @if (productos().length === 0) {
+            <p id="mensaje-vacio">
+                No hay productos en la lista. Agrega algunos productos para comenzar.
+            </p>
+        }
 
         <!-- @for recorre el signal y reutiliza cada <li> por su id.
              track producto.id evita recrear filas al ordenar o marcar. -->
