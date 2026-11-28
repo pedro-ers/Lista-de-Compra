@@ -1,4 +1,4 @@
-<!-- Armazón visual de la aplicación. La lógica llegará en las próximas etapas. -->
+<!-- Armazón visual de la aplicación. -->
 <header class="encabezado">
     <img
         src="fotos/comida.jpg"
@@ -13,7 +13,36 @@
 </header>
 
 <main class="contenedor">
-    <!-- Aquí se montará <app-lista-compra> en una etapa posterior. -->
+    <!-- novalidate desactiva los mensajes nativos del navegador:
+         usamos nuestro propio mensaje accesible. -->
+    <form id="formulario-producto" [formGroup]="formulario" (ngSubmit)="agregar()" novalidate>
+        <label for="input-producto">Agregar un producto</label>
+
+        <div class="grupo-entrada">
+            <input
+                #inputProducto
+                type="text"
+                id="input-producto"
+                formControlName="nombre"
+                placeholder="Escribe un producto"
+                autocomplete="off"
+                required
+                maxlength="80"
+                [attr.aria-describedby]="mensajeError() ? 'error-producto' : null"
+                [attr.aria-invalid]="mensajeError() ? 'true' : null"
+                (input)="alEscribir()"
+            >
+
+            <button type="submit">Agregar</button>
+        </div>
+
+        <!-- role="alert" hace que el error se anuncie en cuanto aparece. -->
+        @if (mensajeError()) {
+            <p id="error-producto" class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+        }
+    </form>
+
+    <!-- La lista de productos llegará en la etapa 4. -->
 </main>
 
 <footer class="pie-pagina">
