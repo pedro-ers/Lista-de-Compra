@@ -42,7 +42,26 @@
         }
     </form>
 
-    <!-- La lista de productos llegará en la etapa 4. -->
+    <section class="seccion-lista">
+        <div class="barra-lista">
+            <h2>Mi lista</h2>
+            <!-- El botón de ordenar llegará en la etapa 5. -->
+        </div>
+
+        <!-- @for recorre el signal y reutiliza cada <li> por su id.
+             track producto.id evita recrear filas al ordenar o marcar. -->
+        <ul id="lista-productos">
+            @for (producto of productos(); track producto.id) {
+                <li
+                    app-producto-item
+                    [producto]="producto"
+                    [class.completado]="producto.completado"
+                    (alternar)="alternarProducto($event)"
+                    (eliminar)="eliminarProducto($event)"
+                ></li>
+            }
+        </ul>
+    </section>
 </main>
 
 <footer class="pie-pagina">

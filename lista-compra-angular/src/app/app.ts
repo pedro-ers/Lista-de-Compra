@@ -1,11 +1,21 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  signal,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ProductoItem } from './producto-item/producto-item';
 import { ProductosService } from './productos/productos.service';
 
-// Componente raíz: contiene el formulario y, en la siguiente etapa, la lista.
+// Componente raíz: contiene el formulario y la lista de productos.
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ProductoItem],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -13,6 +23,17 @@ export class App {
   // inject() pide a Angular la instancia única del servicio.
   // No hay que crearlo con new: Angular lo comparte en toda la app.
   private readonly productosService = inject(ProductosService);
+
+  // Inyector necesario para usar afterNextRender fuera del constructor.
+  private readonly injector = inject(Injector);
+
+  // Lista de productos como signal de solo lectura.
+  // El componente la lee; solo el servicio puede modificarla.
+  readonly productos = this.productosService.productos;
+
+  // Referencias a los componentes hijos de la lista.
+  // Permiten enfocar una fila concreta después de eliminar otra.
+  private readonly items = viewChildren(ProductoItem);
 
   // Referencia al input del template (marcado con #inputProducto).
   // Sirve para devolverle el foco después de agregar un producto.
@@ -59,5 +80,40 @@ export class App {
     if (this.mensajeError() && this.formulario.controls.nombre.value.trim() !== '') {
       this.mensajeError.set('');
     }
+  }
+
+  // Marca o desmarca un producto. Lo pide ProductoItem con un output.
+  alternarProducto(id: string): void {
+    this.productosService.alternar(id);
+  }
+
+  // Elimina el producto y coloca el foco en una fila predecible.
+  eliminarProducto(id: string): void {
+    // Guardamos la posición antes de borrar: después ya no existe.
+    const indiceEliminado = this.productos().findIndex((producto) => producto.id === id);
+
+    this.productosService.eliminar(id);
+
+    // afterNextRender espera a que Angular ya haya pintado la lista nueva.
+    // Sin esa espera, el <li> de destino todavía no existiría.
+    afterNextRender(() => this.enfocarTrasEliminar(indiceEliminado), {
+      injector: this.injector,
+    });
+  }
+
+  // Siguiente producto; si era el último, el anterior;
+  // si la lista queda vacía, el campo de texto.
+  private enfocarTrasEliminar(indiceEliminado: number): void {
+    const items = this.items();
+
+    if (items.length === 0) {
+      this.inputProducto()?.nativeElement.focus();
+      return;
+    }
+
+    // El producto siguiente ocupa ahora el índice del borrado;
+    // si borramos el último, el índice se ajusta al anterior.
+    const indiceDestino = Math.min(indiceEliminado, items.length - 1);
+    items[indiceDestino].enfocar();
   }
 }

@@ -99,16 +99,6 @@
    BOTONES
 ===================================== */
 
-button {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
-}
-
 #formulario-producto button {
     background-color: #32845a;
     color: white;
@@ -117,6 +107,37 @@ button {
 #formulario-producto button:hover {
     background-color: #246b47;
     transform: translateY(-2px);
+}
+
+
+/* =====================================
+   SECCIÓN DE PRODUCTOS
+===================================== */
+
+.seccion-lista {
+    margin-top: 35px;
+}
+
+.barra-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e8ede8;
+}
+
+.barra-lista h2 {
+    margin: 0;
+    color: #344d3c;
+    font-size: 22px;
+}
+
+/* El estilo de cada fila vive en producto-item.css, no aquí. */
+#lista-productos {
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
 }
 
 .pie-pagina {

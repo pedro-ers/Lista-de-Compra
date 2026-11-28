@@ -1,0 +1,20 @@
+<!-- El <label> envuelve checkbox y nombre: el checkbox obtiene su
+     nombre accesible y pulsar el texto también marca la casilla. -->
+<label class="fila-producto">
+    <input
+        #checkbox
+        type="checkbox"
+        [checked]="producto().completado"
+        (change)="alternar.emit(producto().id)"
+    >
+    <span class="nombre-producto">{{ producto().nombre }}</span>
+</label>
+
+<button
+    type="button"
+    class="btn-eliminar"
+    [attr.aria-label]="'Eliminar ' + producto().nombre"
+    (click)="eliminar.emit(producto().id)"
+>
+    Eliminar
+</button>
