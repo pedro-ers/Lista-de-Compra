@@ -15,13 +15,14 @@
 <main class="contenedor">
   <!-- novalidate desactiva los mensajes nativos del navegador:
          usamos nuestro propio mensaje accesible. -->
-  <form id="formulario-producto" (submit)="agregar($event)" novalidate>
+  <form id="formulario-producto" (submit)="agregar($event); campoProducto.focus()" novalidate>
     <label for="input-producto">Agregar un producto</label>
 
     <div class="grupo-entrada">
       <input
         type="text"
         id="input-producto"
+        #campoProducto
         [value]="nombre()"
         placeholder="Escribe un producto"
         autocomplete="off"
