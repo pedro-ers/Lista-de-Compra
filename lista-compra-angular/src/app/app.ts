@@ -78,6 +78,14 @@ export class App {
       return;
     }
 
+    // Defensa extra: maxlength ya limita la entrada en el navegador,
+    // pero Validators.maxLength también cubre valores que lleguen de otra forma.
+    if (nombre.length > 80) {
+      this.mensajeError.set('El nombre no puede superar los 80 caracteres.');
+      this.inputProducto()?.nativeElement.focus();
+      return;
+    }
+
     this.mensajeError.set('');
 
     // El servicio crea el id, guarda en localStorage y actualiza el estado.
