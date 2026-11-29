@@ -5,58 +5,58 @@
 /* El host es el <li> que escribe App.
    Aquí le damos el aspecto de fila, igual que el original. */
 :host {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 10px;
-    padding: 15px;
-    background-color: #f8faf7;
-    border: 1px solid #e8ede8;
-    border-radius: 10px;
-    transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 10px;
+  padding: 15px;
+  background-color: #f8faf7;
+  border: 1px solid #e8ede8;
+  border-radius: 10px;
+  transition: background-color 0.2s;
 }
 
 :host(:hover) {
-    background-color: #f0f6ef;
+  background-color: #f0f6ef;
 }
 
 .fila-producto {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    flex: 1;
-    min-width: 0;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
 }
 
-input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #32845a;
-    cursor: pointer;
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #32845a;
+  cursor: pointer;
 }
 
 .nombre-producto {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* El tachado se aplica al span, que pertenece a este componente.
    :host(.completado) detecta la clase que App pone en el <li>. */
 :host(.completado) .nombre-producto {
-    color: #9aa49d;
-    text-decoration: line-through;
+  color: #9aa49d;
+  text-decoration: line-through;
 }
 
 .btn-eliminar {
-    padding: 5px 9px;
-    background-color: #fcebea;
-    color: #bd4943;
-    font-size: 11px;
-    border-radius: 6px;
+  padding: 5px 9px;
+  background-color: #fcebea;
+  color: #bd4943;
+  font-size: 11px;
+  border-radius: 6px;
 }
 
 .btn-eliminar:hover {
-    background-color: #f7d8d5;
+  background-color: #f7d8d5;
 }

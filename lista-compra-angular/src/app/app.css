@@ -7,172 +7,171 @@
 /* app-root es un elemento personalizado y por defecto es inline.
    Lo hacemos bloque para que header, main y footer se apilen correctamente. */
 :host {
-    display: block;
+  display: block;
 }
 
 .encabezado {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 45px;
-    padding: 25px 40px;
-    background-color: #fffdf7;
-    border-bottom: 1px solid #e5e9df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+  padding: 25px 40px;
+  background-color: #fffdf7;
+  border-bottom: 1px solid #e5e9df;
 }
 
 .imagen-frutas {
-    width: 300px;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 15px;
+  width: 300px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 15px;
 }
 
 .titulo-encabezado h1 {
-    margin: 0 0 10px;
-    color: #246344;
-    font-size: 36px;
+  margin: 0 0 10px;
+  color: #246344;
+  font-size: 36px;
 }
 
 .titulo-encabezado p {
-    margin: 0;
-    color: #718078;
-    font-size: 17px;
+  margin: 0;
+  color: #718078;
+  font-size: 17px;
 }
 
 .contenedor {
-    width: 90%;
-    max-width: 850px;
-    margin: 45px auto;
-    padding: 30px;
-    background-color: white;
-    border: 1px solid #e6ebe5;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(35, 75, 50, 0.07);
+  width: 90%;
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #e6ebe5;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(35, 75, 50, 0.07);
 }
-
 
 /* =====================================
    FORMULARIO
 ===================================== */
 
 #formulario-producto label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: bold;
-    color: #405548;
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #405548;
 }
 
 .grupo-entrada {
-    display: flex;
-    gap: 12px;
+  display: flex;
+  gap: 12px;
 }
 
 #input-producto {
-    flex: 1;
-    min-width: 0;
-    padding: 14px;
-    border: 1px solid #d5dfd6;
-    border-radius: 9px;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #d5dfd6;
+  border-radius: 9px;
+  font-size: 16px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 #input-producto:focus {
-    border-color: #3d9667;
-    box-shadow: 0 0 0 3px rgba(61, 150, 103, 0.12);
+  border-color: #3d9667;
+  box-shadow: 0 0 0 3px rgba(61, 150, 103, 0.12);
 }
 
 /* Estado inválido: refuerza visualmente el mensaje de error. */
-#input-producto[aria-invalid="true"] {
-    border-color: #a4262c;
+#input-producto[aria-invalid='true'] {
+  border-color: #a4262c;
 }
 
 .mensaje-error {
-    margin: 8px 0 0;
-    color: #a4262c;
-    font-size: 14px;
+  margin: 8px 0 0;
+  color: #a4262c;
+  font-size: 14px;
 }
-
 
 /* =====================================
    BOTONES
 ===================================== */
 
 #formulario-producto button {
-    background-color: #32845a;
-    color: white;
+  background-color: #32845a;
+  color: white;
 }
 
 #formulario-producto button:hover {
-    background-color: #246b47;
-    transform: translateY(-2px);
+  background-color: #246b47;
+  transform: translateY(-2px);
 }
 
 #btn-ordenar {
-    background-color: #e9f1eb;
-    color: #326447;
+  background-color: #e9f1eb;
+  color: #326447;
 }
 
 #btn-ordenar:hover {
-    background-color: #d9e8dc;
+  background-color: #d9e8dc;
 }
-
 
 /* =====================================
    SECCIÓN DE PRODUCTOS
 ===================================== */
 
 .seccion-lista {
-    margin-top: 35px;
+  margin-top: 35px;
 }
 
 .barra-lista {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #e8ede8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e8ede8;
 }
 
 .barra-lista h2 {
-    margin: 0;
-    color: #344d3c;
-    font-size: 22px;
+  margin: 0;
+  color: #344d3c;
+  font-size: 22px;
 }
 
 /* Contador de estado: visible para todos y anunciado por lectores de pantalla. */
 .estado-lista {
-    margin: 10px 0 0;
-    color: #405548;
-    font-size: 14px;
+  margin: 10px 0 0;
+  color: #405548;
+  font-size: 14px;
 }
 
 /* Mensaje que se muestra cuando la lista está vacía. */
 #mensaje-vacio {
-    padding: 30px 15px;
-    color: #89958d;
-    text-align: center;
-    background-color: #f8faf7;
-    border: 1px dashed #d5dfd6;
-    border-radius: 10px;
+  padding: 30px 15px;
+  color: #89958d;
+  text-align: center;
+  background-color: #f8faf7;
+  border: 1px dashed #d5dfd6;
+  border-radius: 10px;
 }
 
 /* El estilo de cada fila vive en producto-item.css, no aquí. */
 #lista-productos {
-    margin: 15px 0 0;
-    padding: 0;
-    list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .pie-pagina {
-    padding: 20px;
-    color: #548266;
-    text-align: center;
-    font-weight: bold;
+  padding: 20px;
+  color: #548266;
+  text-align: center;
+  font-weight: bold;
 }
 
 .pie-pagina p {
-    margin: 0;
+  margin: 0;
 }

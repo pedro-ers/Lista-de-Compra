@@ -21,7 +21,6 @@ La versión de `javascript-original/` se conserva como referencia y no se modifi
 - Mensaje cuando la lista está vacía.
 - Ordenar la lista alfabéticamente en ambos sentidos (A-Z / Z-A).
 - Persistencia automática en `localStorage`.
-- Gestión del foco después de agregar o eliminar.
 
 ## Accesibilidad
 
@@ -30,7 +29,6 @@ La versión de `javascript-original/` se conserva como referencia y no se modifi
 - Contador dentro de una región `role="status"` con `aria-live="polite"` y `aria-atomic="true"`.
 - Checkbox con nombre accesible a través de su `label`.
 - Botones de eliminar con `aria-label` que incluye el nombre del producto.
-- Foco predecible al eliminar: siguiente fila, anterior o campo de texto.
 
 ## Tecnologías
 
@@ -98,4 +96,4 @@ Si el contenido guardado no es válido, la aplicación arranca con la lista vac�
 
 ## Versión original
 
-La carpeta `javascript-original/` puede abrirse directamente en el navegador. La versión Angular reproduce su comportamiento y su accesibilidad, con el contador adaptado a los productos pendientes.
+La carpeta `javascript-original/` puede abrirse directamente en el navegador. La versión Angular reproduce su funcionalidad y su accesibilidad, con el contador adaptado a los productos pendientes. El foco lo gestiona el navegador de forma nativa.

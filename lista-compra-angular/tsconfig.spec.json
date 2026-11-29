@@ -6,12 +6,7 @@
     "outDir": "./out-tsc/spec",
     /* Misma razón que en tsconfig.app.json: TS 6 pide rootDir explícito. */
     "rootDir": "./src",
-    "types": [
-      "vitest/globals"
-    ]
+    "types": ["vitest/globals"]
   },
-  "include": [
-    "src/**/*.d.ts",
-    "src/**/*.spec.ts"
-  ]
+  "include": ["src/**/*.d.ts", "src/**/*.spec.ts"]
 }

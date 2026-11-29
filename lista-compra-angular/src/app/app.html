@@ -1,91 +1,84 @@
 <!-- Armazón visual de la aplicación. -->
 <header class="encabezado">
-    <img
-        src="fotos/comida.jpg"
-        alt="Montón de frutas frescas como bananas, manzanas, naranjas y fresas"
-        class="imagen-frutas"
-    >
+  <img
+    src="fotos/comida.jpg"
+    alt="Montón de frutas frescas como bananas, manzanas, naranjas y fresas"
+    class="imagen-frutas"
+  />
 
-    <div class="titulo-encabezado">
-        <h1>Mi lista de la compra</h1>
-        <p>Organiza tus compras, paso a paso</p>
-    </div>
+  <div class="titulo-encabezado">
+    <h1>Mi lista de la compra</h1>
+    <p>Organiza tus compras, paso a paso</p>
+  </div>
 </header>
 
 <main class="contenedor">
-    <!-- novalidate desactiva los mensajes nativos del navegador:
+  <!-- novalidate desactiva los mensajes nativos del navegador:
          usamos nuestro propio mensaje accesible. -->
-    <form id="formulario-producto" [formGroup]="formulario" (ngSubmit)="agregar()" novalidate>
-        <label for="input-producto">Agregar un producto</label>
+  <form id="formulario-producto" (submit)="agregar($event)" novalidate>
+    <label for="input-producto">Agregar un producto</label>
 
-        <div class="grupo-entrada">
-            <input
-                #inputProducto
-                type="text"
-                id="input-producto"
-                formControlName="nombre"
-                placeholder="Escribe un producto"
-                autocomplete="off"
-                required
-                maxlength="80"
-                [attr.aria-describedby]="mensajeError() ? 'error-producto' : null"
-                [attr.aria-invalid]="mensajeError() ? 'true' : null"
-                (input)="alEscribir()"
-            >
+    <div class="grupo-entrada">
+      <input
+        type="text"
+        id="input-producto"
+        [value]="nombre()"
+        placeholder="Escribe un producto"
+        autocomplete="off"
+        required
+        maxlength="80"
+        [attr.aria-describedby]="mensajeError() ? 'error-producto' : null"
+        [attr.aria-invalid]="mensajeError() ? 'true' : null"
+        (input)="alEscribir($event)"
+      />
 
-            <button type="submit">Agregar</button>
-        </div>
+      <button type="submit">Agregar</button>
+    </div>
 
-        <!-- role="alert" hace que el error se anuncie en cuanto aparece. -->
-        @if (mensajeError()) {
-            <p id="error-producto" class="mensaje-error" role="alert">{{ mensajeError() }}</p>
-        }
-    </form>
+    <!-- role="alert" hace que el error se anuncie en cuanto aparece. -->
+    @if (mensajeError()) {
+      <p id="error-producto" class="mensaje-error" role="alert">{{ mensajeError() }}</p>
+    }
+  </form>
 
-    <section class="seccion-lista">
-        <div class="barra-lista">
-            <h2>Mi lista</h2>
+  <section class="seccion-lista">
+    <div class="barra-lista">
+      <h2>Mi lista</h2>
 
-            <!-- El texto muestra la acción del próximo clic. -->
-            <button id="btn-ordenar" type="button" (click)="ordenar()">
-                {{ ordenAscendente() ? 'Ordenar A-Z' : 'Ordenar Z-A' }}
-            </button>
-        </div>
+      <!-- El texto muestra la acción del próximo clic. -->
+      <button id="btn-ordenar" type="button" (click)="ordenar()">
+        {{ siguienteOrdenAscendente() ? 'Ordenar A-Z' : 'Ordenar Z-A' }}
+      </button>
+    </div>
 
-        <!-- Contador visible y región viva: anuncia los cambios de la lista. -->
-        <p
-            id="estado-lista"
-            class="estado-lista"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-        >
-            {{ textoPendientes() }}
-        </p>
+    <!-- Contador visible y región viva: anuncia los cambios de la lista. -->
+    <p id="estado-lista" class="estado-lista" role="status" aria-live="polite" aria-atomic="true">
+      {{ textoPendientes() }}
+    </p>
 
-        <!-- Mensaje que solo existe cuando no hay productos. -->
-        @if (productos().length === 0) {
-            <p id="mensaje-vacio">
-                No hay productos en la lista. Agrega algunos productos para comenzar.
-            </p>
-        }
+    <!-- Mensaje que solo existe cuando no hay productos. -->
+    @if (productos().length === 0) {
+      <p id="mensaje-vacio">
+        No hay productos en la lista. Agrega algunos productos para comenzar.
+      </p>
+    }
 
-        <!-- @for recorre el signal y reutiliza cada <li> por su id.
+    <!-- @for recorre el signal y reutiliza cada <li> por su id.
              track producto.id evita recrear filas al ordenar o marcar. -->
-        <ul id="lista-productos">
-            @for (producto of productos(); track producto.id) {
-                <li
-                    app-producto-item
-                    [producto]="producto"
-                    [class.completado]="producto.completado"
-                    (alternar)="alternarProducto($event)"
-                    (eliminar)="eliminarProducto($event)"
-                ></li>
-            }
-        </ul>
-    </section>
+    <ul id="lista-productos">
+      @for (producto of productos(); track producto.id) {
+        <li
+          app-producto-item
+          [producto]="producto"
+          [class.completado]="producto.completado"
+          (alternar)="alternarProducto($event)"
+          (eliminar)="eliminarProducto($event)"
+        ></li>
+      }
+    </ul>
+  </section>
 </main>
 
 <footer class="pie-pagina">
-    <p>♥ ¡Buenas compras!</p>
+  <p>♥ ¡Buenas compras!</p>
 </footer>
